@@ -2,7 +2,7 @@
   "name": "gladys-too-good-to-go",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Too Good To Go integration for Gladys Assistant: surprise bags available at your favorite stores.",
   "type": "module",
   "main": "index.js",
   "scripts": {

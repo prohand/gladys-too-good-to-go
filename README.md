@@ -1,12 +1,12 @@
 # Too Good To Go
 
-Paniers anti-gaspi disponibles dans ses magasins favoris
+Surprise bags available at your favorite Too Good To Go stores, in Gladys: one device per favorite (bags available, price, original value, pickup window), scene triggers when bags come back or sell out, scene actions and a dashboard widget.
 
-_Intégration Too Good To Go pour Gladys Assistant._
+_Les paniers anti-gaspi disponibles dans vos magasins Too Good To Go favoris, dans Gladys._
+
+Cloud integration: it logs in to your Too Good To Go account by e-mail (link or PIN code) and reads your favorites, like the Home Assistant integration. Too Good To Go has no official API; this project is not affiliated with Too Good To Go.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
-
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-too-good-to-go/issues).
 
 ## Install
 
