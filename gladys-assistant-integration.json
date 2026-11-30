@@ -3,177 +3,507 @@
   "type": "device",
   "name": "Too Good To Go",
   "description": {
-    "en": "Paniers anti-gaspi disponibles dans ses magasins favoris",
-    "fr": "Intégration Too Good To Go pour Gladys Assistant.",
-    "de": "Too Good To Go-Integration für Gladys Assistant.",
-    "es": "Integración de Too Good To Go para Gladys Assistant."
+    "en": "Surprise bags available at your favorite Too Good To Go stores, in Gladys.",
+    "fr": "Les paniers anti-gaspi disponibles dans vos magasins Too Good To Go favoris.",
+    "de": "Verfügbare Überraschungstüten Ihrer Too Good To Go-Lieblingsgeschäfte.",
+    "es": "Packs sorpresa disponibles en tus tiendas favoritas de Too Good To Go."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-too-good-to-go:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-too-good-to-go/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": [
+    "AT",
+    "AU",
+    "BE",
+    "CA",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "ES",
+    "FR",
+    "GB",
+    "IE",
+    "IT",
+    "NL",
+    "NO",
+    "NZ",
+    "PL",
+    "PT",
+    "SE",
+    "US"
+  ],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Log in to Too Good To Go",
+        "fr": "Connexion à Too Good To Go",
+        "de": "Bei Too Good To Go anmelden",
+        "es": "Iniciar sesión en Too Good To Go"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the e-mail address of your Too Good To Go account and save. Then click \"Send the login e-mail\" below: open the e-mail on a computer (not on the phone where the app is installed) and click its link, or type its PIN code in \"Confirm the PIN code\". Each favorite store of the app becomes a device in the Discovery screen.",
+        "fr": "Saisissez l'adresse e-mail de votre compte Too Good To Go et enregistrez. Cliquez ensuite sur « Envoyer l'e-mail de connexion » ci-dessous : ouvrez l'e-mail sur un ordinateur (pas sur le téléphone où l'application est installée) et cliquez sur son lien, ou saisissez son code PIN dans « Confirmer le code PIN ». Chaque magasin favori de l'application devient un appareil dans l'écran Découverte.",
+        "de": "Geben Sie die E-Mail-Adresse Ihres Too Good To Go-Kontos ein und speichern Sie. Klicken Sie dann unten auf „Anmelde-E-Mail senden“: Öffnen Sie die E-Mail am Computer (nicht auf dem Telefon mit der App) und klicken Sie auf den Link, oder geben Sie den PIN unter „PIN bestätigen“ ein. Jedes Lieblingsgeschäft der App wird ein Gerät im Bildschirm Erkennung.",
+        "es": "Introduzca el correo de su cuenta de Too Good To Go y guarde. Pulse después «Enviar el correo de inicio de sesión»: abra el correo en un ordenador (no en el teléfono con la aplicación) y pulse su enlace, o escriba su código PIN en «Confirmar el código PIN». Cada tienda favorita de la aplicación se convierte en un dispositivo en la pantalla Descubrimiento."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.toogoodtogo.com/",
+          "label": {
+            "en": "Too Good To Go website",
+            "fr": "Site de Too Good To Go",
+            "de": "Website von Too Good To Go",
+            "es": "Sitio web de Too Good To Go"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Account e-mail address",
+        "fr": "Adresse e-mail du compte",
+        "de": "E-Mail-Adresse des Kontos",
+        "es": "Correo electrónico de la cuenta"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The address you log in to the Too Good To Go app with.",
+        "fr": "L'adresse avec laquelle vous vous connectez à l'application Too Good To Go.",
+        "de": "Die Adresse, mit der Sie sich in der Too Good To Go-App anmelden.",
+        "es": "La dirección con la que inicia sesión en la aplicación Too Good To Go."
+      },
+      "placeholder": {
+        "en": "e.g. jane@example.com",
+        "fr": "ex. marie@exemple.fr",
+        "de": "z. B. anna@beispiel.de",
+        "es": "p. ej. ana@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
+      "key": "options",
+      "type": "section",
+      "label": { "en": "Options", "fr": "Options", "de": "Optionen", "es": "Opciones" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+        "en": "Too Good To Go blocks the clients that ask too often: keep a refresh interval of a few minutes.",
+        "fr": "Too Good To Go bloque les clients trop pressés : gardez un intervalle de quelques minutes.",
+        "de": "Too Good To Go sperrt zu häufige Anfragen: Behalten Sie ein Intervall von einigen Minuten.",
+        "es": "Too Good To Go bloquea los clientes que consultan demasiado: mantenga un intervalo de varios minutos."
+      }
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "item_ids",
+      "type": "string",
+      "label": {
+        "en": "Other item ids to follow",
+        "fr": "Autres paniers à suivre (ids)",
+        "de": "Weitere Tüten-IDs",
+        "es": "Otros ids de packs a seguir"
+      },
+      "description": {
+        "en": "Optional, comma-separated: bags followed without being favorites. The id ends the share link of a bag (share.toogoodtogo.com/item/<id>).",
+        "fr": "Facultatif, séparés par des virgules : paniers suivis sans être en favoris. L'id termine le lien de partage d'un panier (share.toogoodtogo.com/item/<id>).",
+        "de": "Optional, durch Kommas getrennt: Tüten, die ohne Favorit verfolgt werden. Die ID beendet den Teilen-Link einer Tüte (share.toogoodtogo.com/item/<id>).",
+        "es": "Opcional, separados por comas: packs seguidos sin ser favoritos. El id termina el enlace para compartir un pack (share.toogoodtogo.com/item/<id>)."
+      },
+      "placeholder": {
+        "en": "e.g. 123456, 987654",
+        "fr": "ex. 123456, 987654",
+        "de": "z. B. 123456, 987654",
+        "es": "p. ej. 123456, 987654"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": ""
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the favorites are read, in seconds (two minutes minimum).",
+        "fr": "Fréquence de lecture des favoris, en secondes (deux minutes minimum).",
+        "de": "Wie oft die Favoriten gelesen werden, in Sekunden (mindestens zwei Minuten).",
+        "es": "Frecuencia de lectura de los favoritos, en segundos (dos minutos como mínimo)."
       },
       "required": false,
       "default": 300,
-      "min": 60,
+      "min": 120,
       "max": 3600
+    },
+    {
+      "key": "time_zone",
+      "type": "string",
+      "label": {
+        "en": "Time zone",
+        "fr": "Fuseau horaire",
+        "de": "Zeitzone",
+        "es": "Zona horaria"
+      },
+      "description": {
+        "en": "Time zone the pickup windows are written in (IANA name).",
+        "fr": "Fuseau horaire des créneaux de retrait (nom IANA).",
+        "de": "Zeitzone der Abholzeiten (IANA-Name).",
+        "es": "Zona horaria de las franjas de recogida (nombre IANA)."
+      },
+      "placeholder": {
+        "en": "e.g. Europe/London",
+        "fr": "ex. Europe/Paris",
+        "de": "z. B. Europe/Berlin",
+        "es": "p. ej. Europe/Madrid"
+      },
+      "required": false,
+      "default": "Europe/Paris"
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "send_login_email",
+      "label": {
+        "en": "Send the login e-mail",
+        "fr": "Envoyer l'e-mail de connexion",
+        "de": "Anmelde-E-Mail senden",
+        "es": "Enviar el correo de inicio de sesión"
+      },
       "timeout_seconds": 30
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "confirm_pin",
+      "label": {
+        "en": "Confirm the PIN code",
+        "fr": "Confirmer le code PIN",
+        "de": "PIN bestätigen",
+        "es": "Confirmar el código PIN"
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "key": "pin",
+          "type": "string",
+          "label": {
+            "en": "PIN code of the e-mail",
+            "fr": "Code PIN de l'e-mail",
+            "de": "PIN aus der E-Mail",
+            "es": "Código PIN del correo"
+          },
+          "placeholder": {
+            "en": "e.g. 123456",
+            "fr": "ex. 123456",
+            "de": "z. B. 123456",
+            "es": "p. ej. 123456"
+          },
           "required": true
         }
       ]
+    },
+    {
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
+    },
+    {
+      "key": "logout",
+      "label": {
+        "en": "Log out",
+        "fr": "Se déconnecter",
+        "de": "Abmelden",
+        "es": "Cerrar sesión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "bags_available",
+      "label": {
+        "en": "Surprise bags available",
+        "fr": "Paniers disponibles",
+        "de": "Überraschungstüten verfügbar",
+        "es": "Packs sorpresa disponibles"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A followed store that had no bag left offers bags again.",
+        "fr": "Un magasin suivi qui n'avait plus de panier en propose à nouveau.",
+        "de": "Ein verfolgtes Geschäft ohne Tüten bietet wieder Tüten an.",
+        "es": "Una tienda seguida que no tenía packs vuelve a ofrecerlos."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "store_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+        },
+        {
+          "key": "items_available",
+          "type": "number",
+          "label": {
+            "en": "Bags available",
+            "fr": "Paniers disponibles",
+            "de": "Verfügbare Tüten",
+            "es": "Packs disponibles"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": { "en": "Price", "fr": "Prix", "de": "Preis", "es": "Precio" }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": { "en": "Currency", "fr": "Devise", "de": "Währung", "es": "Moneda" }
+        },
+        {
+          "key": "pickup_window",
+          "type": "string",
+          "label": {
+            "en": "Pickup window",
+            "fr": "Créneau de retrait",
+            "de": "Abholzeit",
+            "es": "Franja de recogida"
+          }
+        },
+        {
+          "key": "item_url",
+          "type": "string",
+          "label": {
+            "en": "Link to the bag",
+            "fr": "Lien vers le panier",
+            "de": "Link zur Tüte",
+            "es": "Enlace al pack"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bags_sold_out",
+      "label": {
+        "en": "Surprise bags sold out",
+        "fr": "Paniers épuisés",
+        "de": "Überraschungstüten ausverkauft",
+        "es": "Packs sorpresa agotados"
+      },
+      "description": {
+        "en": "A followed store has no bag left.",
+        "fr": "Un magasin suivi n'a plus de panier.",
+        "de": "Ein verfolgtes Geschäft hat keine Tüten mehr.",
+        "es": "Una tienda seguida ya no tiene packs."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "store_name",
+          "type": "string",
+          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+        }
+      ]
+    },
+    {
+      "key": "login_required",
+      "label": {
+        "en": "Too Good To Go login required",
+        "fr": "Reconnexion à Too Good To Go requise",
+        "de": "Too Good To Go-Anmeldung erforderlich",
+        "es": "Se requiere iniciar sesión en Too Good To Go"
+      },
+      "description": {
+        "en": "Too Good To Go refused the session: the stores are no longer updated.",
+        "fr": "Too Good To Go a refusé la session : les magasins ne sont plus mis à jour.",
+        "de": "Too Good To Go hat die Sitzung abgelehnt: Die Geschäfte werden nicht mehr aktualisiert.",
+        "es": "Too Good To Go rechazó la sesión: las tiendas ya no se actualizan."
+      },
+      "variables": [
+        {
+          "key": "reason",
+          "type": "string",
+          "label": { "en": "Reason", "fr": "Raison", "de": "Grund", "es": "Motivo" }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_favorites",
+      "label": {
+        "en": "Refresh the Too Good To Go stores",
+        "fr": "Actualiser les magasins Too Good To Go",
+        "de": "Too Good To Go-Geschäfte aktualisieren",
+        "es": "Actualizar las tiendas de Too Good To Go"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the followed stores now, instead of waiting for the next refresh.",
+        "fr": "Lit les magasins suivis maintenant, sans attendre le prochain rafraîchissement.",
+        "de": "Liest die verfolgten Geschäfte jetzt, ohne auf die nächste Aktualisierung zu warten.",
+        "es": "Lee las tiendas seguidas ahora, sin esperar a la próxima actualización."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "favorites",
+          "type": "number",
+          "label": {
+            "en": "Followed stores",
+            "fr": "Magasins suivis",
+            "de": "Verfolgte Geschäfte",
+            "es": "Tiendas seguidas"
+          }
+        },
+        {
+          "key": "stores_with_bags",
+          "type": "number",
+          "label": {
+            "en": "Stores with bags",
+            "fr": "Magasins avec paniers",
+            "de": "Geschäfte mit Tüten",
+            "es": "Tiendas con packs"
+          }
+        },
+        {
+          "key": "total_bags",
+          "type": "number",
+          "label": {
+            "en": "Bags available",
+            "fr": "Paniers disponibles",
+            "de": "Verfügbare Tüten",
+            "es": "Packs disponibles"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_store_bags",
+      "label": {
+        "en": "Read a store's bags",
+        "fr": "Lire les paniers d'un magasin",
+        "de": "Tüten eines Geschäfts lesen",
+        "es": "Leer los packs de una tienda"
+      },
+      "description": {
+        "en": "The last known bags, price and pickup window of a followed store.",
+        "fr": "Derniers paniers, prix et créneau de retrait connus d'un magasin suivi.",
+        "de": "Zuletzt bekannte Tüten, Preis und Abholzeit eines verfolgten Geschäfts.",
+        "es": "Últimos packs, precio y franja de recogida conocidos de una tienda seguida."
+      },
+      "timeout_seconds": 10,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "store_name",
+          "type": "string",
+          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+        },
+        {
+          "key": "items_available",
+          "type": "number",
+          "label": {
+            "en": "Bags available",
+            "fr": "Paniers disponibles",
+            "de": "Verfügbare Tüten",
+            "es": "Packs disponibles"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": { "en": "Price", "fr": "Prix", "de": "Preis", "es": "Precio" }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": { "en": "Currency", "fr": "Devise", "de": "Währung", "es": "Moneda" }
+        },
+        {
+          "key": "pickup_window",
+          "type": "string",
+          "label": {
+            "en": "Pickup window",
+            "fr": "Créneau de retrait",
+            "de": "Abholzeit",
+            "es": "Franja de recogida"
+          }
+        },
+        {
+          "key": "item_url",
+          "type": "string",
+          "label": {
+            "en": "Link to the bag",
+            "fr": "Lien vers le panier",
+            "de": "Link zur Tüte",
+            "es": "Enlace al pack"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "favorites",
+      "label": {
+        "en": "Too Good To Go favorites",
+        "fr": "Favoris Too Good To Go",
+        "de": "Too Good To Go-Favoriten",
+        "es": "Favoritos de Too Good To Go"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Bags available in the followed stores, pickup windows and prices.",
+        "fr": "Paniers disponibles dans les magasins suivis, créneaux de retrait et prix.",
+        "de": "Verfügbare Tüten der verfolgten Geschäfte, Abholzeiten und Preise.",
+        "es": "Packs disponibles en las tiendas seguidas, franjas de recogida y precios."
+      },
+      "icon": "shopping-bag",
+      "settings": [
+        {
+          "key": "only_available",
+          "type": "boolean",
+          "label": {
+            "en": "Only stores with bags",
+            "fr": "Seulement les magasins avec paniers",
+            "de": "Nur Geschäfte mit Tüten",
+            "es": "Solo tiendas con packs"
+          },
+          "default": false
+        }
+      ],
+      "action_timeout_seconds": 60
     }
   ]
 }

@@ -24,7 +24,9 @@ once users can update.
 
 ## Scope
 
-In scope: the code of this repository and the Docker image it publishes.
+In scope: the code of this repository and the Docker image it publishes —
+including how it keeps the Too Good To Go session (access and refresh tokens,
+stored in the Gladys configuration of the integration, never logged).
 
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and

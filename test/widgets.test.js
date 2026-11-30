@@ -1,77 +1,96 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateWidgetContent } from '@gladysassistant/integration-sdk';
-import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
-import { buildDiscoveredDevices } from '../src/devices/index.js';
-import { simulateLanSession } from '../src/devices/plug.js';
-import { DEMO_STATUS_WIDGET, WIDGETS, refreshWidgets } from '../src/widgets.js';
-import { normalizeConfig } from '../src/config.js';
+import { FAVORITES_WIDGET } from '../src/widgets.js';
+import { rawItem, setup } from './helpers.js';
 
-const gladys = createFakeGladys();
-const config = normalizeConfig();
-const demoStatus = WIDGETS[DEMO_STATUS_WIDGET];
+const getContent = async (gladys, settings = {}, language = 'en') => {
+  const ack = await gladys.fake.widgetGet(FAVORITES_WIDGET, {
+    settings,
+    language,
+    units: 'metric',
+  });
+  assert.equal(ack.success, true, ack.error);
+  return ack.data.content;
+};
 
-// What the SDK passes to onWidgetGet, plus the config index.js adds.
-const getContent = (cfg = config) =>
-  demoStatus.get(gladys, { settings: {}, language: 'en', units: 'metric', config: cfg });
+const many = Array.from({ length: 12 }, (_, i) => rawItem(i + 1, { available: i % 3 }));
 
-test('the demo_status content is rendered exactly as sent', async () => {
-  // [] = nothing the core would drop, truncate or trim to the content budget.
-  assert.deepEqual(validateWidgetContent(await getContent()), []);
-});
-
-test('the degraded plug connection content is valid too', async () => {
-  simulateLanSession(false);
-  try {
-    const content = await getContent();
+test('the favorites content is rendered exactly as sent', async (t) => {
+  const { gladys, service } = setup({ favorites: many });
+  t.after(() => service.stop());
+  await gladys.connect();
+  for (const language of ['en', 'fr', 'de', 'es']) {
+    const content = await getContent(gladys, {}, language);
+    // [] = nothing the core would drop, truncate or trim to the content budget.
     assert.deepEqual(validateWidgetContent(content), []);
-    const status = content.components.find((component) => component.type === 'status');
-    assert.ok(
-      status.items.some((item) => item.color === 'warning'),
-      'degraded shows a warning',
-    );
-  } finally {
-    simulateLanSession(true);
   }
 });
 
-test('the live tiles reference features the integration publishes', async () => {
-  const featureIds = new Set(
-    buildDiscoveredDevices(gladys, config).flatMap((device) =>
-      device.features.map((feature) => feature.external_id),
-    ),
+test('the stores with bags come first, with their count', async (t) => {
+  const { gladys, service } = setup({ favorites: many });
+  t.after(() => service.stop());
+  await gladys.connect();
+  const content = await getContent(gladys);
+  const [stores, bags] = content.components.filter((c) => c.type === 'value');
+  assert.equal(stores.value, 8);
+  assert.equal(bags.value, 12);
+  const list = content.components.find((c) => c.type === 'card-list');
+  assert.equal(list.items.length, 8);
+  assert.equal(list.items[0].badge.text.en, '2 left');
+  assert.equal(list.items[0].links[0].url, 'https://share.toogoodtogo.com/item/12');
+  assert.match(list.items[0].subtitle, /18:00–18:30 · €3\.99|2026-11-30 18:00–18:30 · €3\.99/);
+});
+
+test('only_available hides the sold-out stores', async (t) => {
+  const { gladys, service } = setup({ favorites: [rawItem(1), rawItem(2, { available: 1 })] });
+  t.after(() => service.stop());
+  await gladys.connect();
+  const list = (await getContent(gladys, { only_available: true })).components.find(
+    (c) => c.type === 'card-list',
   );
-  const liveTiles = (await getContent()).components.filter((c) => c.device_feature);
-  assert.ok(liveTiles.length > 0, 'the template demonstrates a device-bound tile');
-  for (const tile of liveTiles) {
-    assert.ok(featureIds.has(tile.device_feature), `unknown feature ${tile.device_feature}`);
-  }
+  assert.equal(list.items.length, 1);
+  assert.equal(list.items[0].title, 'Store 2 - Surprise Bag');
 });
 
-test('every button action of the content is handled and answers a short toast', async () => {
-  const buttons = (await getContent()).components.filter((c) => c.type === 'button' && c.action);
-  assert.ok(buttons.length > 0, 'the template demonstrates a widget action');
-  for (const { action } of buttons) {
-    const message = await demoStatus.action(gladys, {
-      actionKey: action.key,
-      params: action.params ?? {},
-      settings: {},
-      config,
-    });
-    assert.ok(message.en, 'the toast carries at least the mandatory `en` text');
-    assert.ok(message.en.length <= 200, 'toasts are capped at 200 characters');
-  }
-});
+test('the empty and logged-out states are valid contents', async (t) => {
+  const { gladys, service } = setup({ config: { email: 'jane@example.com' } });
+  t.after(() => service.stop());
+  await gladys.connect();
+  const content = await getContent(gladys);
+  assert.deepEqual(validateWidgetContent(content), []);
+  const status = content.components.find((c) => c.type === 'status');
+  assert.equal(status.items[0].value.en, 'Not logged in');
+  assert.ok(content.components.some((c) => c.type === 'text'));
 
-test('an unknown widget action fails, so the user sees the error', async () => {
-  await assert.rejects(
-    demoStatus.action(gladys, { actionKey: 'unknown', params: {}, settings: {}, config }),
-    /Unknown widget action/,
+  const sold = setup({ favorites: [rawItem(1)] });
+  t.after(() => sold.service.stop());
+  await sold.gladys.connect();
+  const caption = (await getContent(sold.gladys, { only_available: true })).components.find(
+    (c) => c.type === 'text',
   );
+  assert.match(caption.text.en, /No bag available/);
 });
 
-test('refreshWidgets nudges every widget', () => {
-  const fresh = createFakeGladys();
-  refreshWidgets(fresh);
-  assert.deepEqual(fresh.fake.widgetRefreshes, Object.keys(WIDGETS));
+test('the refresh button reads the favorites and answers a short toast', async (t) => {
+  const { api, gladys, service } = setup({ favorites: [rawItem(1)] });
+  t.after(() => service.stop());
+  await gladys.connect();
+  const button = (await getContent(gladys)).components.find((c) => c.type === 'button');
+  const reads = api.calls.length;
+  const ack = await gladys.fake.widgetAction(FAVORITES_WIDGET, button.action.key, {}, {});
+  assert.equal(ack.success, true);
+  assert.ok(api.calls.length > reads);
+  for (const text of Object.values(ack.data.message)) {
+    assert.ok(text.length <= 200, 'toasts are capped at 200 characters');
+  }
+});
+
+test('an unknown widget action fails, so the user sees the error', async (t) => {
+  const { gladys, service } = setup({ favorites: [rawItem(1)] });
+  t.after(() => service.stop());
+  await gladys.connect();
+  const ack = await gladys.fake.widgetAction(FAVORITES_WIDGET, 'unknown', {}, {});
+  assert.equal(ack.success, false);
+  assert.match(ack.error, /Unknown widget action/);
 });

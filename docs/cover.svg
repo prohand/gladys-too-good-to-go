@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#004c4a"/>
+      <stop offset="1" stop-color="#00756f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="690" cy="70" r="150" fill="#ffffff" opacity="0.05"/>
+  <circle cx="90" cy="500" r="120" fill="#ffffff" opacity="0.05"/>
+
+  <!-- Paper bag -->
+  <g transform="translate(400 205)">
+    <path d="M -70 -55 C -70 -100 70 -100 70 -55" fill="none" stroke="#f5efe1" stroke-width="12" stroke-linecap="round"/>
+    <path d="M -110 -55 L 110 -55 L 125 120 Q 126 135 110 135 L -110 135 Q -126 135 -125 120 Z" fill="#f5efe1"/>
+    <path d="M -110 -55 L 110 -55 L 112 -32 L -112 -32 Z" fill="#e3d8bf"/>
+    <!-- Leaf: food saved -->
+    <path d="M -38 85 C -45 20 10 -10 52 -2 C 58 45 20 92 -38 85 Z" fill="#2fd39c"/>
+    <path d="M -34 82 C -10 50 15 25 46 4" fill="none" stroke="#00615f" stroke-width="6" stroke-linecap="round"/>
+    <!-- Counter badge: bags available -->
+    <circle cx="105" cy="-62" r="34" fill="#ffc94d" stroke="#004c4a" stroke-width="6"/>
+    <text x="105" y="-49" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="36" font-weight="bold" fill="#004c4a">3</text>
+  </g>
+
+  <text x="400" y="420" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">Too Good To Go</text>
+  <text x="400" y="470" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#bfeee0">Surprise bags · Gladys Assistant</text>
+</svg>
