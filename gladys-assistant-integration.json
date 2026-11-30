@@ -8,8 +8,8 @@
     "de": "Verfügbare Überraschungstüten Ihrer Too Good To Go-Lieblingsgeschäfte.",
     "es": "Packs sorpresa disponibles en tus tiendas favoritas de Too Good To Go."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-too-good-to-go:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-too-good-to-go:1.1.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-too-good-to-go/main/cover.png",
   "categories": ["services"],
@@ -90,7 +90,12 @@
     {
       "key": "options",
       "type": "section",
-      "label": { "en": "Options", "fr": "Options", "de": "Optionen", "es": "Opciones" },
+      "label": {
+        "en": "Options",
+        "fr": "Options",
+        "de": "Optionen",
+        "es": "Opciones"
+      },
       "description": {
         "en": "Too Good To Go blocks the clients that ask too often: keep a refresh interval of a few minutes.",
         "fr": "Too Good To Go bloque les clients trop pressés : gardez un intervalle de quelques minutes.",
@@ -248,14 +253,24 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+          "label": {
+            "en": "Store",
+            "fr": "Magasin",
+            "de": "Geschäft",
+            "es": "Tienda"
+          }
         }
       ],
       "variables": [
         {
           "key": "store_name",
           "type": "string",
-          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+          "label": {
+            "en": "Store",
+            "fr": "Magasin",
+            "de": "Geschäft",
+            "es": "Tienda"
+          }
         },
         {
           "key": "items_available",
@@ -270,12 +285,22 @@
         {
           "key": "price",
           "type": "number",
-          "label": { "en": "Price", "fr": "Prix", "de": "Preis", "es": "Precio" }
+          "label": {
+            "en": "Price",
+            "fr": "Prix",
+            "de": "Preis",
+            "es": "Precio"
+          }
         },
         {
           "key": "currency",
           "type": "string",
-          "label": { "en": "Currency", "fr": "Devise", "de": "Währung", "es": "Moneda" }
+          "label": {
+            "en": "Currency",
+            "fr": "Devise",
+            "de": "Währung",
+            "es": "Moneda"
+          }
         },
         {
           "key": "pickup_window",
@@ -318,14 +343,24 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+          "label": {
+            "en": "Store",
+            "fr": "Magasin",
+            "de": "Geschäft",
+            "es": "Tienda"
+          }
         }
       ],
       "variables": [
         {
           "key": "store_name",
           "type": "string",
-          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+          "label": {
+            "en": "Store",
+            "fr": "Magasin",
+            "de": "Geschäft",
+            "es": "Tienda"
+          }
         }
       ]
     },
@@ -347,7 +382,12 @@
         {
           "key": "reason",
           "type": "string",
-          "label": { "en": "Reason", "fr": "Raison", "de": "Grund", "es": "Motivo" }
+          "label": {
+            "en": "Reason",
+            "fr": "Raison",
+            "de": "Grund",
+            "es": "Motivo"
+          }
         }
       ]
     }
@@ -421,7 +461,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" },
+          "label": {
+            "en": "Store",
+            "fr": "Magasin",
+            "de": "Geschäft",
+            "es": "Tienda"
+          },
           "required": true
         }
       ],
@@ -429,7 +474,12 @@
         {
           "key": "store_name",
           "type": "string",
-          "label": { "en": "Store", "fr": "Magasin", "de": "Geschäft", "es": "Tienda" }
+          "label": {
+            "en": "Store",
+            "fr": "Magasin",
+            "de": "Geschäft",
+            "es": "Tienda"
+          }
         },
         {
           "key": "items_available",
@@ -444,12 +494,22 @@
         {
           "key": "price",
           "type": "number",
-          "label": { "en": "Price", "fr": "Prix", "de": "Preis", "es": "Precio" }
+          "label": {
+            "en": "Price",
+            "fr": "Prix",
+            "de": "Preis",
+            "es": "Precio"
+          }
         },
         {
           "key": "currency",
           "type": "string",
-          "label": { "en": "Currency", "fr": "Devise", "de": "Währung", "es": "Moneda" }
+          "label": {
+            "en": "Currency",
+            "fr": "Devise",
+            "de": "Währung",
+            "es": "Moneda"
+          }
         },
         {
           "key": "pickup_window",
