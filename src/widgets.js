@@ -21,6 +21,7 @@ import {
 import { FAVORITES_WIDGET, STATUS } from './service.js';
 import { ACTIONS } from './actions.js';
 import { formatMoney, formatPickupWindow } from './tgtg/items.js';
+import { dateFormatter } from './dateFormatter.js';
 
 const logger = createLogger({ name: 'widgets' });
 
@@ -109,7 +110,7 @@ function rowOf(item, { language, timeZone, now }) {
 }
 
 function timeOf(date, timeZone) {
-  return new Intl.DateTimeFormat('en-GB', {
+  return dateFormatter('en-GB', {
     timeZone,
     hour: '2-digit',
     minute: '2-digit',

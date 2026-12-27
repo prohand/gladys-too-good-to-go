@@ -7,6 +7,7 @@
 // -----------------------------------------------------------------------------
 
 import { DEVICE_FEATURE_UNITS } from '@gladysassistant/integration-sdk';
+import { dateFormatter } from '../dateFormatter.js';
 
 export const SHARE_URL = 'https://share.toogoodtogo.com/item/';
 
@@ -85,7 +86,7 @@ export function parseItems(rawItems) {
 }
 
 function dateParts(date, timeZone) {
-  const parts = new Intl.DateTimeFormat('en-GB', {
+  const parts = dateFormatter('en-GB', {
     timeZone,
     year: 'numeric',
     month: '2-digit',
